@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coffee &amp; Compliance, by Atlantic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --deep-blue:#374A9E;
+    --teal:#3AC4DE;
+    --grad:linear-gradient(90deg,#374A9E 0%,#3AC4DE 100%);
+    --grad-rev:linear-gradient(90deg,#3AC4DE 0%,#374A9E 100%);
+
+    --black:#04060c;
+    --bg:#06080f;
+    --bg-2:#0a0e18;
+    --panel:#0d121f;
+    --panel-2:#11192b;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.14);
+    --text:#f3f6fc;
+    --muted:#97a2bd;
+    --muted-2:#65708c;
+
+    --maxw:1240px;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Figtree',system-ui,sans-serif;
+    background:var(--black);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .mono{font-family:var(--mono);letter-spacing:.04em}
+
+  /* grain + glow base */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background:
+      radial-gradient(800px 500px at 85% -5%, rgba(58,196,222,.10), transparent 60%),
+      radial-gradient(700px 600px at 5% 12%, rgba(55,74,158,.14), transparent 60%);
+  }
+
+  /* ============ ANNOUNCEMENT BAR ============ */
+  .announce{position:relative;z-index:30;background:var(--grad);color:#fff;font-size:13px;font-weight:600}
+  .announce .wrap{display:flex;align-items:center;justify-content:center;gap:14px;min-height:38px;text-align:center;position:relative}
+  .announce a{text-decoration:underline;text-underline-offset:2px}
+  .announce .x{position:absolute;right:28px;width:18px;height:18px;border:1.5px solid rgba(255,255,255,.7);border-radius:50%;display:grid;place-items:center;font-size:11px;cursor:pointer;line-height:1}
+
+  /* ============ HEADER ============ */
+  .site-header{position:sticky;top:0;z-index:40;background:rgba(4,6,12,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:28px;height:72px}
+  .brand img{height:30px;width:auto}
+  .nav-links{display:flex;align-items:center;gap:22px;margin-left:8px}
+  .nav-links a{color:#d3dbef;font-size:12.5px;font-weight:600;letter-spacing:.08em;transition:color .2s}
+  .nav-links a:hover{color:var(--teal)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+  .search-pill{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line-2);border-radius:999px;padding:9px 18px;color:#cdd6ea;font-size:12px;font-weight:600;letter-spacing:.08em;transition:border-color .2s}
+  .search-pill:hover{border-color:var(--teal)}
+  .search-pill svg{width:15px;height:15px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:'Figtree',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.06em;padding:11px 22px;border-radius:999px;border:none;cursor:pointer;transition:transform .15s,box-shadow .2s,filter .2s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-grad{background:var(--grad);color:#fff;box-shadow:0 10px 26px rgba(58,196,222,.28)}
+  .btn-grad:hover{filter:brightness(1.08)}
+
+  /* ============ HERO ============ */
+  .hero{position:relative;z-index:1;padding:78px 0 0;overflow:hidden}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:30px}
+  .tag{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+  .tag .sq{display:inline-block;width:8px;height:8px;background:var(--grad);margin-right:9px;transform:translateY(1px)}
+  .hero-top .right{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted-2)}
+  .hero h1{
+    font-size:clamp(52px,9vw,128px);line-height:.92;font-weight:900;letter-spacing:-.03em;
+    text-transform:none;position:relative;
+  }
+  .hero h1 .line2{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .hero h1 em{font-style:italic;font-weight:500}
+  .steam{display:inline-block;vertical-align:middle}
+  .hero-sub{display:grid;grid-template-columns:1.3fr .9fr;gap:40px;align-items:end;margin-top:38px;padding-bottom:44px}
+  .hero-sub p{font-size:19px;color:var(--muted);max-width:560px}
+  .hero-cta{justify-self:end;width:100%;max-width:420px}
+  .signup{display:flex;gap:8px;background:var(--panel);border:1px solid var(--line-2);padding:8px;border-radius:14px}
+  .signup input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:15px;padding:0 14px;font-family:'Figtree',sans-serif}
+  .signup input::placeholder{color:var(--muted-2)}
+  .signup .btn{white-space:nowrap;padding:13px 20px;border-radius:9px}
+  .hero-cta .note{margin-top:12px;font-size:12.5px;color:var(--muted-2);font-family:var(--mono);letter-spacing:.03em}
+
+  /* ticker */
+  .ticker{position:relative;z-index:1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);overflow:hidden}
+  .ticker-track{display:flex;gap:0;white-space:nowrap;animation:scroll 38s linear infinite;will-change:transform}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-track span{display:inline-flex;align-items:center;gap:22px;padding:16px 22px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:#c2ccdf}
+  .ticker-track span b{color:var(--teal);font-weight:700}
+  .ticker-track .dot{color:var(--deep-blue);font-size:18px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ============ SECTION SHELL ============ */
+  .section{position:relative;z-index:1;padding:104px 0}
+  .sec-label{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+  .sec-label .no{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--teal)}
+  .sec-label .bar{flex:1;height:1px;background:var(--line)}
+  .sec-label .nm{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2)}
+  .h2{font-size:clamp(34px,4.6vw,56px);line-height:1.04;font-weight:800;letter-spacing:-.025em}
+
+  /* ============ BENTO (WHAT IS) ============ */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:16px;margin-top:40px}
+  .cell{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:26px;overflow:hidden;transition:border-color .25s,transform .25s}
+  .cell:hover{border-color:rgba(58,196,222,.45);transform:translateY(-3px)}
+  .cell .ico{width:42px;height:42px;border-radius:11px;background:var(--grad);display:grid;place-items:center;margin-bottom:16px}
+  .cell .ico svg{width:22px;height:22px}
+  .c-main{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;background:
+      radial-gradient(420px 280px at 100% 0%, rgba(58,196,222,.16), transparent 65%),
+      var(--panel)}
+  .c-main h3{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin-bottom:14px}
+  .c-main p{color:var(--muted);font-size:15.5px}
+  .c-main .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+  .c-img{padding:0;grid-row:span 2}
+  .c-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .c-img .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,12,.1),rgba(4,6,12,.75))}
+  .c-img .cap{position:absolute;left:20px;bottom:18px;right:20px;font-weight:700;font-size:15px;z-index:1}
+  .c-img .cap span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--teal);margin-bottom:4px;font-weight:500}
+  .c-stat{display:flex;flex-direction:column;justify-content:center}
+  .c-stat .big{font-size:46px;font-weight:900;letter-spacing:-.03em;line-height:1}
+  .c-stat .lbl{color:var(--muted);font-size:13.5px;margin-top:8px}
+  .c-wide{grid-column:span 2;display:flex;flex-direction:column;justify-content:center}
+  .c-wide h4{font-size:19px;font-weight:700;margin-bottom:6px}
+  .c-wide p{color:var(--muted);font-size:14.5px}
+
+  /* ============ IN EVERY CUP (editorial list) ============ */
+  .cup{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cup-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:30px}
+  .menu-item{display:flex;gap:22px;padding:26px 4px;border-top:1px solid var(--line);align-items:flex-start}
+  .menu-item:nth-child(1),.menu-item:nth-child(2){border-top:none}
+  .menu-item .num{font-family:var(--mono);font-size:14px;color:var(--teal);padding-top:4px;min-width:34px}
+  .menu-item h4{font-size:21px;font-weight:700;letter-spacing:-.01em;margin-bottom:5px;display:flex;align-items:center;gap:10px}
+  .menu-item p{color:var(--muted);font-size:15px}
+  .menu-item .em{font-style:italic;color:var(--teal);font-weight:500}
+
+  /* ============ HOW TO SIGN UP ============ */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+  .step{position:relative;border:1px solid var(--line);border-radius:20px;padding:34px 30px;background:var(--panel);overflow:hidden}
+  .step::before{content:attr(data-n);position:absolute;top:-14px;right:14px;font-family:var(--mono);font-weight:700;font-size:90px;color:rgba(255,255,255,.04);line-height:1}
+  .step .pin{width:46px;height:46px;border-radius:12px;background:rgba(58,196,222,.12);border:1px solid rgba(58,196,222,.3);display:grid;place-items:center;margin-bottom:20px}
+  .step .pin svg{width:24px;height:24px}
+  .step h4{font-size:20px;font-weight:700;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:14.5px}
+  .signup-band{margin-top:40px;border-radius:24px;padding:42px;background:
+      radial-gradient(500px 300px at 0% 0%, rgba(55,74,158,.3), transparent 60%),
+      radial-gradient(500px 300px at 100% 100%, rgba(58,196,222,.22), transparent 60%),
+      var(--panel-2);border:1px solid var(--line-2);display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .signup-band h3{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .signup-band p{color:var(--muted);font-size:15px;margin-top:6px}
+  .signup-band .signup{min-width:420px;flex:1;max-width:520px;background:rgba(4,6,12,.5)}
+
+  /* ============ SAFETY FAIL (video) ============ */
+  .fail{background:var(--bg-2);border-top:1px solid var(--line)}
+  .fail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+  .fail-head .h2 em{font-style:italic;font-weight:500;color:var(--teal)}
+  .fail-head p{color:var(--muted);font-size:16px;max-width:440px}
+  .rec{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:#ff8f8f;text-transform:uppercase;margin-bottom:18px}
+  .rec .d{width:9px;height:9px;border-radius:50%;background:#ff5d5d;box-shadow:0 0 0 0 rgba(255,93,93,.6);animation:rec 1.6s infinite}
+  @keyframes rec{0%{box-shadow:0 0 0 0 rgba(255,93,93,.55)}70%{box-shadow:0 0 0 10px rgba(255,93,93,0)}100%{box-shadow:0 0 0 0 rgba(255,93,93,0)}}
+
+  .fail-layout{display:grid;grid-template-columns:1.55fr .95fr;gap:22px}
+  .player{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line-2);aspect-ratio:16/9;cursor:pointer}
+  .player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .player .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,12,.15) 40%,rgba(4,6,12,.9) 100%)}
+  .player .tstamp{position:absolute;top:16px;left:18px;font-family:var(--mono);font-size:13px;color:#dfe6f2;text-shadow:0 1px 4px rgba(0,0,0,.6);letter-spacing:.04em}
+  .play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center;transition:.2s}
+  .player:hover .play-btn{background:var(--grad);border-color:transparent;transform:translate(-50%,-50%) scale(1.07)}
+  .play-btn svg{width:30px;height:30px;margin-left:4px}
+  .player .pmeta{position:absolute;left:22px;right:22px;bottom:60px;z-index:1}
+  .player .pmeta .pill{display:inline-block;background:rgba(255,93,93,.9);color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:4px 9px;border-radius:5px;margin-bottom:10px}
+  .player .pmeta b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  /* fake scrubber */
+  .scrub{position:absolute;left:0;right:0;bottom:0;height:42px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6));display:flex;align-items:center;gap:12px;padding:0 16px;z-index:2}
+  .scrub .pp{width:14px;height:14px;flex:none}
+  .scrub .track{flex:1;height:4px;background:rgba(255,255,255,.25);border-radius:3px;position:relative}
+  .scrub .track::after{content:"";position:absolute;left:0;top:0;height:100%;width:18%;background:var(--grad);border-radius:3px}
+  .scrub .track .knob{position:absolute;left:18%;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:#fff}
+  .scrub .time{font-family:var(--mono);font-size:11px;color:#dfe6f2}
+
+  .playlist{display:flex;flex-direction:column;gap:14px}
+  .pl-title{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:2px}
+  .pl-item{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--panel);cursor:pointer;transition:border-color .2s,transform .2s}
+  .pl-item:hover{border-color:rgba(58,196,222,.45);transform:translateX(3px)}
+  .pl-thumb{position:relative;width:108px;height:66px;border-radius:9px;overflow:hidden;flex:none}
+  .pl-thumb img{width:100%;height:100%;object-fit:cover}
+  .pl-thumb .mini{position:absolute;inset:0;background:rgba(4,6,12,.25);display:grid;place-items:center}
+  .pl-thumb .mini svg{width:20px;height:20px}
+  .pl-thumb .dur{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.8);color:#fff;font-family:var(--mono);font-size:10px;padding:1px 5px;border-radius:4px}
+  .pl-info b{display:block;font-size:14.5px;font-weight:700;line-height:1.25;margin-bottom:4px}
+  .pl-info span{font-size:12.5px;color:var(--muted)}
+  .fail-foot{margin-top:32px;text-align:center;color:var(--muted);font-size:14px}
+  .fail-foot b{color:var(--teal)}
+
+  /* ============ FINAL CTA ============ */
+  .final{position:relative;z-index:1;padding:120px 0}
+  .final-inner{text-align:center;max-width:760px;margin:0 auto}
+  .final h2{font-size:clamp(40px,6vw,76px);font-weight:900;letter-spacing:-.03em;line-height:.98;margin-bottom:22px}
+  .final p{color:var(--muted);font-size:18px;margin-bottom:34px}
+  .final .signup{max-width:480px;margin:0 auto}
+  .final .micro{margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted-2)}
+
+  /* ============ FOOTER ============ */
+  .site-footer{position:relative;z-index:1;background:var(--black);border-top:1px solid var(--line);padding:64px 0 40px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.3fr;gap:36px}
+  .foot-brand img{height:34px;margin-bottom:24px}
+  .foot-brand .q{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase;margin-bottom:6px}
+  .foot-brand .phone{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:24px}
+  .foot-brand .cr{color:var(--muted-2);font-size:13px}
+  .foot-col h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;font-weight:800}
+  .foot-col h4.t{color:var(--teal)}
+  .foot-col a{display:block;color:#c0c9dd;font-size:14px;margin-bottom:13px;transition:color .2s}
+  .foot-col a:hover{color:var(--teal)}
+  .foot-stay p{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .foot-soc{display:flex;gap:10px;margin-bottom:20px}
+  .foot-soc a{width:38px;height:38px;border-radius:9px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;transition:.2s}
+  .foot-soc a:hover{background:var(--grad);border-color:transparent}
+  .foot-soc a:hover svg{fill:#fff}
+  .foot-soc svg{width:16px;height:16px;fill:#aab4cc;transition:.2s}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1040px){
+    .nav-links{display:none}
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .c-main{grid-column:span 2}
+    .fail-layout{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr 1fr}
+  }
+  @media (max-width:760px){
+    .hero-sub{grid-template-columns:1fr;gap:28px}
+    .hero-cta{justify-self:stretch;max-width:none}
+    .cup-grid,.steps,.bento{grid-template-columns:1fr}
+    .signup-band .signup{min-width:0}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .search-pill{display:none}
+    .signup{flex-direction:column}
+    .signup .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ ANNOUNCEMENT BAR ============ -->
+<div class="announce">
+  <div class="wrap">
+    <span>Start predicting Risks. <a href="#">Visit our hub of Free Safety &amp; Compliance toolkits today.</a></span>
+    <span class="x">&times;</span>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="#" class="brand"><img src="atlantic-logo.png" alt="Atlantic" /></a>
+    <nav class="nav-links">
+      <a href="#">COURSES</a>
+      <a href="#">SOFTWARE</a>
+      <a href="#">LICENSE</a>
+      <a href="#">ABOUT</a>
+      <a href="#">RESOURCES</a>
+      <a href="#">PRICING</a>
+      <a href="#">LOGIN</a>
+      <a href="#">CONTACT</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#" class="search-pill">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#cdd6ea" stroke-width="2"/><path d="m20 20-3-3" stroke="#cdd6ea" stroke-width="2" stroke-linecap="round"/></svg>
+        SEARCH COURSES
+      </a>
+      <a href="#signup" class="btn btn-grad">GET YOUR PRICING</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="tag"><span class="sq"></span>The Atlantic Newsletter</span>
+      <span class="right">EST. 2026 · BREWED WEEKLY</span>
+    </div>
+    <h1>
+      Coffee
+      <div class="line2">
+        <span class="grad-text">&amp; Compliance</span>
+        <svg class="steam" width="64" height="74" viewBox="0 0 64 74" fill="none">
+          <path d="M22 4c-5 6 5 9 0 16M34 2c-6 7 6 10 0 18M46 6c-4 5 4 8 0 14" stroke="#3AC4DE" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+          <path d="M8 40h44v10a14 14 0 0 1-14 14H22A14 14 0 0 1 8 50V40Z" stroke="#5aa9e8" stroke-width="3"/>
+          <path d="M52 43h5a6 6 0 0 1 0 12h-3" stroke="#5aa9e8" stroke-width="3"/>
+        </svg>
+      </div>
+    </h1>
+    <div class="hero-sub">
+      <p>The 5-minute safety brief that actually goes down smooth. Compliance training news, EHS software intel, and the occasional safety fail you can't look away from. No fluff, no jargon, no spam.</p>
+      <div class="hero-cta">
+        <form class="signup" onsubmit="return subscribe(event)">
+          <input type="email" placeholder="your@work-email.com" required />
+          <button type="submit" class="btn btn-grad">SUBSCRIBE FREE</button>
+        </form>
+        <div class="note">// free forever · join 12,000+ safety pros</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span><b>IN THIS BREW</b> <span class="dot">●</span> OSHA's new heat rule, decoded <span class="dot">●</span> 5 EHS platforms worth your budget <span class="dot">●</span> The forklift fail of the week <span class="dot">●</span> Near-miss reporting that sticks <span class="dot">●</span> Training myths, busted <span class="dot">●</span> </span>
+    <span><b>IN THIS BREW</b> <span class="dot">●</span> OSHA's new heat rule, decoded <span class="dot">●</span> 5 EHS platforms worth your budget <span class="dot">●</span> The forklift fail of the week <span class="dot">●</span> Near-miss reporting that sticks <span class="dot">●</span> Training myths, busted <span class="dot">●</span> </span>
+  </div>
+</div>
+
+<!-- ============ WHAT IS (BENTO) ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-label">
+      <span class="no">Nº 01</span>
+      <span class="bar"></span>
+      <span class="nm">What is Coffee &amp; Compliance</span>
+    </div>
+    <div class="bento">
+      <div class="cell c-main">
+        <div>
+          <span class="kicker">The short version</span>
+          <h3 style="margin-top:14px">The safety brief worth<br/>waking up for.</h3>
+        </div>
+        <p>A free newsletter from Atlantic for EHS leaders, safety managers, and compliance teams. We read the regulations, trends, and software news so you don't have to, then serve it up in plain English with a little personality.</p>
+      </div>
+
+      <div class="cell c-img">
+        <img src="warehouse-team.jpg" alt="Safety pros reviewing a tablet" />
+        <div class="ov"></div>
+        <div class="cap"><span>// real workplaces</span>Made for the people who keep work safe.</div>
+      </div>
+
+      <div class="cell c-stat">
+        <div class="big grad-text">5 min</div>
+        <div class="lbl">Average read, between cup one and two.</div>
+      </div>
+
+      <div class="cell c-stat">
+        <div class="big grad-text">12k+</div>
+        <div class="lbl">Safety &amp; EHS pros already subscribed.</div>
+      </div>
+
+      <div class="cell c-wide">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H4z" stroke="#fff" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="#fff" stroke-width="1.8"/></svg></div>
+        <h4>Powered by Atlantic WAVE LMS</h4>
+        <p>From the team behind the all-in-one safety, training &amp; compliance platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IN EVERY CUP ============ -->
+<section class="cup section">
+  <div class="wrap">
+    <div class="sec-label">
+      <span class="no">Nº 02</span>
+      <span class="bar"></span>
+      <span class="nm">What's in every cup</span>
+    </div>
+    <h2 class="h2">A little of everything<br/>that keeps you sharp.</h2>
+    <div class="cup-grid">
+      <div class="menu-item"><span class="num">01</span><div><h4>Safety &amp; Compliance News</h4><p>OSHA updates and regulation changes, translated into plain English and clear next steps.</p></div></div>
+      <div class="menu-item"><span class="num">02</span><div><h4>EHS Software Intel</h4><p>Reviews, comparisons, and tips on the tools that streamline training and recordkeeping.</p></div></div>
+      <div class="menu-item"><span class="num">03</span><div><h4>Training Tips &amp; Best Practices</h4><p>Bite-sized ideas to boost engagement, cut incidents, and make safety actually stick.</p></div></div>
+      <div class="menu-item"><span class="num">04</span><div><h4>Safety Fails <span class="em">/ fan favorite</span></h4><p>Real, cringe-worthy clips of what not to do, because nothing teaches like watching it go wrong.</p></div></div>
+      <div class="menu-item"><span class="num">05</span><div><h4>Trends &amp; Data</h4><p>The numbers behind workplace safety: incident stats, benchmarks, and what's shifting.</p></div></div>
+      <div class="menu-item"><span class="num">06</span><div><h4>The Daily Grind</h4><p>A quick, friendly note from the team: a quote, a laugh, or a nudge to take that break.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO SIGN UP ============ -->
+<section class="section" id="signup">
+  <div class="wrap">
+    <div class="sec-label">
+      <span class="no">Nº 03</span>
+      <span class="bar"></span>
+      <span class="nm">How to sign up</span>
+    </div>
+    <h2 class="h2">Three sips and you're in.</h2>
+    <div class="steps">
+      <div class="step" data-n="1">
+        <div class="pin"><svg viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3z" stroke="#3AC4DE" stroke-width="1.8"/><path d="m3 7 9 6 9-6" stroke="#3AC4DE" stroke-width="1.8"/></svg></div>
+        <h4>Drop your email</h4>
+        <p>Pop your work email into any signup box on this page. That's the whole form, no 12-field gauntlet.</p>
+      </div>
+      <div class="step" data-n="2">
+        <div class="pin"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#3AC4DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h4>Confirm it's you</h4>
+        <p>Click the confirm link in your inbox so we know you're a real human and not a very polite robot.</p>
+      </div>
+      <div class="step" data-n="3">
+        <div class="pin"><svg viewBox="0 0 24 24" fill="none"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9Z" stroke="#3AC4DE" stroke-width="1.8"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16" stroke="#3AC4DE" stroke-width="1.8"/><path d="M8 3c-.5.8.5 1.4 0 2.3M11 3c-.5.8.5 1.4 0 2.3" stroke="#3AC4DE" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h4>Enjoy the first brew</h4>
+        <p>Your first issue lands fresh. Read it in five, get a little smarter, and get on with your day.</p>
+      </div>
+    </div>
+
+    <div class="signup-band">
+      <div>
+        <h3>Ready when you are.</h3>
+        <p>Free, no spam, unsubscribe in one click.</p>
+      </div>
+      <form class="signup" onsubmit="return subscribe(event)">
+        <input type="email" placeholder="Enter your work email" required />
+        <button type="submit" class="btn btn-grad">SUBSCRIBE FREE</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAFETY FAIL ============ -->
+<section class="fail section">
+  <div class="wrap">
+    <div class="sec-label">
+      <span class="no">Nº 04</span>
+      <span class="bar"></span>
+      <span class="nm">Safety fail of the week</span>
+    </div>
+    <div class="fail-head">
+      <div>
+        <div class="rec"><span class="d"></span> Now playing</div>
+        <h2 class="h2">The clips people<br/>actually <em>watch</em>.</h2>
+      </div>
+      <p>An occasional segment, but a fan favorite. Real near-misses, each ending with a quick "what went wrong &amp; how to fix it."</p>
+    </div>
+
+    <div class="fail-layout">
+      <!-- featured player -->
+      <div class="player">
+        <img src="hero-scaffolding.jpg" alt="Scaffolding safety fail clip" />
+        <div class="grad"></div>
+        <div class="tstamp">02-22-2017  Wed  13:07:26</div>
+        <div class="play-btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="pmeta">
+          <span class="pill">SAFETY FAIL</span>
+          <b>This is WHY scaffolding must be properly installed</b>
+        </div>
+        <div class="scrub">
+          <svg class="pp" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+          <div class="track"><span class="knob"></span></div>
+          <span class="time">0:04 / 0:23</span>
+        </div>
+      </div>
+
+      <!-- playlist -->
+      <div class="playlist">
+        <div class="pl-title">// up next</div>
+        <div class="pl-item">
+          <div class="pl-thumb"><img src="hard-hats.jpg" alt="PPE fail"><div class="mini"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="dur">2:14</span></div>
+          <div class="pl-info"><b>The "I'll Skip the Harness" Guy</b><span>PPE gone wrong</span></div>
+        </div>
+        <div class="pl-item">
+          <div class="pl-thumb"><img src="water-break.jpg" alt="Forklift near miss"><div class="mini"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="dur">1:38</span></div>
+          <div class="pl-info"><b>Forklift vs. The Loading Dock</b><span>Warehouse near-miss</span></div>
+        </div>
+        <div class="pl-item">
+          <div class="pl-thumb"><img src="heat-stress.jpg" alt="Heat stress"><div class="mini"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="dur">2:51</span></div>
+          <div class="pl-info"><b>Heat Stress &amp; the Missing Break</b><span>Why hydration rules exist</span></div>
+        </div>
+        <div class="pl-item">
+          <div class="pl-thumb"><img src="warehouse-team.jpg" alt="Housekeeping fail"><div class="mini"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="dur">3:02</span></div>
+          <div class="pl-info"><b>The Cluttered Aisle Chronicles</b><span>Housekeeping 101</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="fail-foot">No one was harmed in the making of these clips, <b>but plenty of policies were.</b></p>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final">
+  <div class="wrap final-inner">
+    <h2>Pour a cup.<br/>Stay <span class="grad-text">compliant</span>.</h2>
+    <p>Join thousands of safety &amp; EHS pros who start the day with Coffee &amp; Compliance.</p>
+    <form class="signup" onsubmit="return subscribe(event)">
+      <input type="email" placeholder="Enter your work email" required />
+      <button type="submit" class="btn btn-grad">SUBSCRIBE FREE</button>
+    </form>
+    <div class="micro">// free forever · no spam · unsubscribe anytime</div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="atlantic-logo.png" alt="Atlantic" />
+        <div class="q">Questions?</div>
+        <div class="phone grad-text">800-975-7640</div>
+        <div class="cr">© 2026 Atlantic Training LLC.<br/>All rights reserved.</div>
+      </div>
+      <div class="foot-col">
+        <h4 class="t">Products</h4>
+        <a href="#">Safety Training</a>
+        <a href="#">HR Compliance</a>
+        <a href="#">Soft Skills</a>
+        <a href="#">OSHA Required</a>
+        <a href="#">EHS Software</a>
+      </div>
+      <div class="foot-col">
+        <h4 class="t">Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Legal</a>
+        <a href="#">Support</a>
+        <a href="#">Partners</a>
+      </div>
+      <div class="foot-col">
+        <h4 class="t">Resources</h4>
+        <a href="#">Blog</a>
+        <a href="#">Resource Hub</a>
+        <a href="#">Pricing</a>
+        <a href="#">LMS Login</a>
+        <a href="#">Safety Toolbox</a>
+      </div>
+      <div class="foot-col foot-stay">
+        <h4 class="t">Stay Updated</h4>
+        <p>Get the latest courses and resources delivered to your inbox.</p>
+        <div class="foot-soc">
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM0 8h5v16H0V8Zm7.5 0H12v2.2h.07c.63-1.2 2.17-2.46 4.47-2.46C21.4 7.74 24 10 24 14.6V24h-5v-8.3c0-2-.04-4.55-2.77-4.55-2.78 0-3.2 2.16-3.2 4.4V24h-5V8Z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2C16.6 2.1 15.5 2 14.3 2 11.7 2 10 3.6 10 6.4v2.1H7.5V12H10v10h4V12h2.7l.4-3.5H14Z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.4-7-6.2 7H1.7l8-9.2L.9 2h7l4.9 6.5L18.9 2Zm-2.4 18h1.9L7.6 4H5.6l10.9 16Z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></a>
+        </div>
+        <a href="#signup" class="btn btn-grad">SUBSCRIBE</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function subscribe(e){
+    e.preventDefault();
+    var form=e.target, input=form.querySelector('input'), btn=form.querySelector('button');
+    var original=btn.textContent;
+    btn.textContent="YOU'RE IN! \u2615";
+    input.value="";input.placeholder="Check your inbox to confirm";
+    setTimeout(function(){btn.textContent=original;input.placeholder="Enter your work email";},3500);
+    return false;
+  }
+  document.querySelector('.announce .x').addEventListener('click',function(){
+    this.closest('.announce').style.display='none';
+  });
+</script>
+</body>
+</html>
